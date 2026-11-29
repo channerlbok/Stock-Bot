@@ -27,7 +27,7 @@ Reviewed existing code and made a plan to create a basic chart
 ## November 24
 
 • Updated frontend dependencies
-• Added a backend route (/api/custom-portfolio/prices) the joins custom_portfolio with stock_prices. Returns chart ready dates and prices for each stock symbol in the custom portfolio.
+• Added a backend route (/api/custom-portfolio/chart) the joins custom_portfolio with stock_prices. Returns chart ready dates and prices for each stock symbol in the custom portfolio.
 • Added a front end API helper in stock_api.ts for the eventual MyPortfolio page.
 
 ## November 28
