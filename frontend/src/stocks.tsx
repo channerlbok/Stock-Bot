@@ -49,6 +49,8 @@ export default function Stocks(): ReactElement {
 
   return (
     <>
+      <h1>Research stock for {userData.userName} </h1>
+
       <form onSubmit={handleSubmit}>
         <input
           type="text"
@@ -79,7 +81,6 @@ export default function Stocks(): ReactElement {
           </LineChart>
         </ResponsiveContainer>
       )}
-      <h1>Stock Page for {userData.userName} </h1>
     </>
   );
 }

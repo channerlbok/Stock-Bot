@@ -31,3 +31,6 @@ Reviewed existing code and made a plan to create a basic chart
 • Added a front end API helper in stock_api.ts for the eventual MyPortfolio page.
 
 ## November 28
+
+• Reviewed PR 7
+• Added the Portfolio page
