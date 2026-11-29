@@ -9,6 +9,7 @@ import {
   listStocks,
   listCustomPortfolio,
   deleteCustomPortfolio,
+  getCustomPortfolioPrices,
 } from './db';
 
 const app = express();
@@ -17,21 +18,24 @@ const port = Number(process.env.PORT ?? 3001);
 app.use(express.json());
 
 // custom portfolio operations
+
+// Get all stocks in the custom portfolio
 app.get('/api/custom-portfolio', (_req, res) => {
   const portfolio = listCustomPortfolio.all();
   res.json(portfolio);
 });
 
+// Add a stock to the custom portfolio
 app.post('/api/custom-portfolio', async (req, res, next) => {
   const symbol = req.body?.symbol;
-
+  // normalize the symbol to uppercase and trim whitespace
   if (typeof symbol !== 'string' || !symbol.trim()) {
     res.status(400).json({ error: 'A stock symbol is required.' });
     return;
   }
 
   const normalizedSymbol = symbol.trim().toUpperCase();
-
+  // Check is the stock symbol is already in the stocks and stock_prices tables, if not fetch the data and insert it into the database before adding to the custom portfolio.
   try {
     insertStock.run(normalizedSymbol);
 
@@ -52,9 +56,9 @@ app.post('/api/custom-portfolio', async (req, res, next) => {
         );
       }
     }
-
+    // Now add the stock to the custom portfolio
     const result = insertCustomPortfolio.run(normalizedSymbol);
-
+    // If the stock is already in the custom portfolio return a 409
     if (result.changes === 0) {
       res.status(409).json({
         error: 'This stock is already in your portfolio.',
@@ -67,7 +71,7 @@ app.post('/api/custom-portfolio', async (req, res, next) => {
     next(error);
   }
 });
-
+// Remove a stock from the custom portfolio
 app.delete('/api/custom-portfolio/:symbol', (req, res) => {
   const symbol = req.params.symbol.trim().toUpperCase();
   const result = deleteCustomPortfolio.run(symbol);
@@ -80,6 +84,29 @@ app.delete('/api/custom-portfolio/:symbol', (req, res) => {
   }
 
   res.status(204).send();
+});
+
+// Get stock prices for all stocks in the custom portfolio
+app.get('/api/custom-portfolio/chart', (_req, res) => {
+  const symbols = listCustomPortfolio.all().map((row) => String(row.symbol));
+
+  const rows = getCustomPortfolioPrices.all();
+  const pricesByDate = new Map<
+    string,
+    { trade_date: string; [symbol: string]: string | number }
+  >();
+  for (const row of rows) {
+    const date = String(row.trade_date);
+    const symbol = String(row.symbol);
+    const price = pricesByDate.get(date) ?? { trade_date: date };
+    price[symbol] = Number(row.close);
+    pricesByDate.set(date, price);
+  }
+
+  res.json({
+    symbols,
+    data: [...pricesByDate.values()],
+  });
 });
 
 // stock operations

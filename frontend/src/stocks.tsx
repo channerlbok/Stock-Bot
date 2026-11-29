@@ -10,17 +10,23 @@ import {
   Tooltip,
   Legend,
 } from 'recharts';
-import { getStock, StockPrice } from './api/stock_api';
+import { getStock, StockPrice, PortfolioStock } from './api/stock_api';
 
 export default function Stocks(): ReactElement {
   const { userData, setUserData } = useOutletContext();
   const updateUserData = (newUserName) => {
     setUserData({ userName: newUserName, userImage: userData.userImage });
   };
+  // State for stock prices
   const [symbol, setSymbol] = useState('');
   const [prices, setPrices] = useState<StockPrice[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  // State for custom portfolio
+  const [portfolioSymbol, setportfolioSymbol] = useState('');
+  const [portfolio, setPortfolio] = useState<PortfolioStock[]>([]);
+  const [portfolioLoading, setportfolioLoading] = useState(false);
+  const [portfolioError, setportfolioError] = useState('');
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -31,7 +37,11 @@ export default function Stocks(): ReactElement {
       const stockData = await getStock(symbol);
       setPrices(stockData);
     } catch (err) {
-      setError('Failed to fetch stock data');
+      if (err instanceof Error) {
+        setError(err.message);
+      } else {
+        setError('Failed to fetch stock data');
+      }
     } finally {
       setLoading(false);
     }
