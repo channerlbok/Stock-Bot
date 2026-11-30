@@ -1,48 +1,62 @@
-const baseURL : string = "/api/user";
+//const baseURL : string = "http://localhost:3001/api/user";
+
+import { error } from "node:console";
 
 export async function getUser(user:string,pass:string) {
-  let url = new URL(baseURL);
+  //let url = new URL(baseURL);
   const headers = new Headers();
   headers.set('Content-Type', 'application/json');
-  headers.append('Authorization', 'Bearer YOUR_TOKEN');
-  headers.append('User', 'Anonymous');
-  headers.append('Pass', 'Password');
-  headers.append('Action', 'get');
-  return await makeAPIcall(url,headers);
+  //headers.append('Authorization', 'Bearer YOUR_TOKEN');
+  //headers.append('User', user);
+  //headers.append('Pass', pass);
+  headers.append('action', 'get');
+  const payload = JSON.stringify({'User':user,'Pass':pass});
+  //return await makeAPIcall(url,headers);
+  return await makeAPIcall(headers,payload);
 }
 
 export async function createUser(user:string,pass:string,email:string,profile_pic:string) {
-  let url = new URL("/api/user", window.location.origin);
+  //let url = new URL(baseURL);
   const headers = new Headers();
   headers.set('Content-Type', 'application/json');
-  headers.append('Authorization', 'Bearer YOUR_TOKEN');
-  headers.append('User', user);
-  headers.append('Pass', pass);
-  headers.append('Email', email);
-  headers.append('Profile_Pic', profile_pic);
-  headers.append('Action', 'create');
-  return await makeAPIcall(url,headers);
+  //headers.append('Authorization', 'Bearer YOUR_TOKEN');
+  //headers.append('User', user);
+  //headers.append('Pass', pass);
+  //headers.append('Email', email);
+  //headers.append('Profile_Pic', profile_pic);
+  headers.append('action', 'create');
+  const payload = JSON.stringify({'User':user,'Pass':pass,'Email':email,'Profile_Pic':profile_pic});
+  //return await makeAPIcall(url,headers);
+  return await makeAPIcall(headers,payload);
 }
 
-async function makeAPIcall(url:URL,headers:Headers) {
+//async function makeAPIcall(url:URL,headers:Headers) {
+async function makeAPIcall(headers:Headers,payload:string) {
   try {
-    const response = await fetch(url,{ method: 'POST', headers});
+    const response = await fetch('/api/user',{ method: 'POST', headers,body:payload});
  
     // Check if the HTTP status code is OK (200-299)
     if (!response.ok) {
-      throw new Error(`HTTP error! Status: ${response.status}`);
-    }
+      const errorText = await response.text();
+      const parsed = JSON.parse(errorText);
+      console.log('error text was:',parsed.error);
+      throw new Error(parsed.error);
+    } else {
 
-    // Parse the data as JSON
-    const data = await response.json();
-    return data;
+      const data = await response.json();
+      //const parsed = JSON.parse(data);
+      console.log("returned data:",data);
+      return data;
+    }
   } catch (error) {
     if (error instanceof Error) {
     console.error("Fetch failed:", error.message);
+    return ({'error':error.message});
+    //return error;
   } else {
     console.error("Unexpected non-error thrown:", String(error));
+    return error;
   }
     
-    return null;
   }
 }

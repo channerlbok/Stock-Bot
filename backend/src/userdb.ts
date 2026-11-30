@@ -2,12 +2,12 @@ import { mkdirSync } from 'node:fs';
 import path from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { readFileSync } from 'node:fs';
-import emptyUserImage from '../../frontend/src/media/no-profile-picture-15257_128.png';
+//import emptyUserImage from '../../frontend/src/media/no-profile-picture-15257_128.png';
 
 const databasePath =
   process.env.DATABASE_PATH ?? path.join(__dirname, '../data/users.sqlite');
 
-const defaultImage : Uint8Array = readFileSync(emptyUserImage);
+//const defaultImage : Uint8Array = readFileSync(emptyUserImage);
 
 mkdirSync(path.dirname(databasePath), { recursive: true });
 
@@ -21,19 +21,21 @@ db.exec(`
     username TEXT UNIQUE NOT NULL,
     password TEXT NOT NULL,
     email TEXT UNIQUE NOT NULL,
-    profile_pic BLOB DEFAULT defaultImage,
+    profile_pic BLOB,
     portfolio BLOB
   );
 `);
 
-export const getUser = db.prepare(
-  'SELECT * FROM users WHERE username = ? AND password = ?',
-);
+export const getUser = {
+  const stmt : User = db.get('SELECT username,email,profile_pic,portfolio FROM users WHERE username = ? AND password = ?');
+  return stmt;
+}
+
 export const createUser = db.prepare(
-  'INSERT INTO users (username, password, email, profile_pic) VALUES (?,?,?,?) ON CONFLICT(username) DO ABORT',
+  'INSERT INTO users (username, password, email, profile_pic) VALUES (?,?,?,?)',
 );
 //TODO: update this 
 export const updateUser = db.prepare(
-  'INSERT INTO users (username, password, email, profile_pic) VALUES (?,?,?,?) ON CONFLICT(username) DO ABORT',
+  'INSERT INTO users (username, password, email, profile_pic) VALUES (?,?,?,?)',
 );
 

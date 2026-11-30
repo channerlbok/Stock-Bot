@@ -22,9 +22,12 @@ app.use(express.json());
 
 // user operations
 app.post('/api/user', (req, res) => {
-  if (req.body.Action= 'get') {
-    const username = req.body?.username;
-    const password = req.body?.password;
+  const action = req.headers['action'];
+  console.log("request action is ",action, " and its type is ",typeof action);
+  if (action === 'get') {
+    console.log("in get action code ",req.body);
+    const username = req.body?.User;
+    const password = req.body?.Pass;
     if (typeof username !== 'string' || !password.trim()) {
       res.status(400).json({ error: 'username must be a string' });
       return;
@@ -35,11 +38,12 @@ app.post('/api/user', (req, res) => {
     }
     const user = getUser.run(username,password);
     res.json(user);
-  } else if (req.body.Action= 'create') {
-    const username = req.body?.username;
-    const password = req.body?.password;
-    const email = req.body?.email;
-    const profile_pic = req.body?.profile_pic;
+  } else if (action === 'create') {
+    console.log("in create action code ",req.body);
+    const username = req.body?.User;
+    const password = req.body?.Pass;
+    const email = req.body?.Email;
+    const profile_pic = req.body?.Profile_Pic;
 
     if (typeof username !== 'string' || !username.trim()) {
       res.status(400).json({ error: 'username must be a string' });
@@ -54,14 +58,23 @@ app.post('/api/user', (req, res) => {
       return;
     }
 
-    const result = createUser.run(username,password,email,profile_pic);
+    try {
+      const result = createUser.run(username,password,email,profile_pic);
 
-    if (result.changes === 0) {
-      res.status(409).json({ error: 'This user already exists' });
-      return;
+      if (result.changes === 0) {
+        res.status(409).json({ error: 'This user already exists' });
+        return;
+      }
+      res.status(201).json(result);
+    } catch (error:unknown) {
+      console.log("error content:",error)
+      if (error instanceof Error) {
+        console.error("SQL failed with error message:",error.message);
+        res.status(409).json({ 'error': error.message});
+      } else {
+        res.status(500).json({ 'error': 'Non Error SQL operation'}); 
+      }
     }
-
-    res.status(201).json(result);
   } else {
     res.status(400).json({ error: 'unrecognized action' });
   }
