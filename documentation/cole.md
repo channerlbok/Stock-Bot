@@ -30,4 +30,22 @@
 
     made use of Channer's suggestions regarding context and specificaly the conext tag on teh Outlet element and got all the things working as desired.  Truly a momentous occasion.  Udpated the PR and messaged the team in discord.
     about 90 minutes.
-    lines of code at
+    lines of code at 600
+
+## 11-24-26
+
+    Finished with Jack's PR.  Rebased back to current Main branch and made new branch in preparation for adding/updating the User functionality.  Fixed some spelling mistakes I noticed in the readme.md for the frontend.
+    about 30 minutes.
+
+## 11-26-26
+
+    Copied Jack's DB files and refactored it for use with the Users. only partially completed before the turkey needed me.
+    about 45 minutes.
+
+## 11-29-26
+
+    returned to the work, took a litlebit to remember where I was at and what I was doing.  Made some progress by adding the Create User page abd linking it to the login page appropriately.  Also added a Log Out button to the account page to aid in testing.  Struggled a bit with the fact that the URL type wouldn't allow relative URLs, which is just silly if you ask me.  Finally fixed that making use of the fact that this is being rendered browser side.  Otherwise I would have had to jerry-rig some sort of fixed URL, and that would have been bad.  Still getting "500: internal server errors" on the actual API call, but all the front end elements appear to be there and operating correctly at thsi time.  Will put in more work tomorrow on resolving the API errors before our team meeting.
+    also need to remember to bring up these favicon errors with the group tomorrow
+    Proxy error: Could not proxy request /api/user from localhost:3000 to http://localhost:3001/.
+    See https://nodejs.org/api/errors.html#errors_common_system_errors for more information (ECONNREFUSED).
+    about 90 minutes.

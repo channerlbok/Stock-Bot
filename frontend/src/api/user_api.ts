@@ -1,24 +1,26 @@
-const baseURL : string = "https://rickandmortyapi.com";
+const baseURL : string = "/api/user";
 
 export async function getUser(user:string,pass:string) {
   let url = new URL(baseURL);
   const headers = new Headers();
   headers.set('Content-Type', 'application/json');
   headers.append('Authorization', 'Bearer YOUR_TOKEN');
-headers.append('User', 'Anonymous');
-headers.append('Pass', 'Password');
-headers.append('Action', 'get');
+  headers.append('User', 'Anonymous');
+  headers.append('Pass', 'Password');
+  headers.append('Action', 'get');
   return await makeAPIcall(url,headers);
 }
 
-export async function createUser(user:string,pass:string) {
-  let url = new URL(baseURL);
+export async function createUser(user:string,pass:string,email:string,profile_pic:string) {
+  let url = new URL("/api/user", window.location.origin);
   const headers = new Headers();
   headers.set('Content-Type', 'application/json');
   headers.append('Authorization', 'Bearer YOUR_TOKEN');
-headers.append('User', user);
-headers.append('Pass', pass);
-headers.append('Action', 'create');
+  headers.append('User', user);
+  headers.append('Pass', pass);
+  headers.append('Email', email);
+  headers.append('Profile_Pic', profile_pic);
+  headers.append('Action', 'create');
   return await makeAPIcall(url,headers);
 }
 

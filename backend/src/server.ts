@@ -10,11 +10,62 @@ import {
   listCustomPortfolio,
   deleteCustomPortfolio,
 } from './db';
+import {
+  getUser,
+  createUser,
+} from './userdb';
 
 const app = express();
 const port = Number(process.env.PORT ?? 3001);
 
 app.use(express.json());
+
+// user operations
+app.post('/api/user', (req, res) => {
+  if (req.body.Action= 'get') {
+    const username = req.body?.username;
+    const password = req.body?.password;
+    if (typeof username !== 'string' || !password.trim()) {
+      res.status(400).json({ error: 'username must be a string' });
+      return;
+    }
+    if (typeof password !== 'string' || !password.trim()) {
+      res.status(400).json({ error: 'password must be a string' });
+      return;
+    }
+    const user = getUser.run(username,password);
+    res.json(user);
+  } else if (req.body.Action= 'create') {
+    const username = req.body?.username;
+    const password = req.body?.password;
+    const email = req.body?.email;
+    const profile_pic = req.body?.profile_pic;
+
+    if (typeof username !== 'string' || !username.trim()) {
+      res.status(400).json({ error: 'username must be a string' });
+      return;
+    }
+    if (typeof password !== 'string' || !password.trim()) {
+      res.status(400).json({ error: 'password must be a string' });
+      return;
+    }
+    if (typeof email !== 'string' || !email.trim()) {
+      res.status(400).json({ error: 'email must be a string' });
+      return;
+    }
+
+    const result = createUser.run(username,password,email,profile_pic);
+
+    if (result.changes === 0) {
+      res.status(409).json({ error: 'This user already exists' });
+      return;
+    }
+
+    res.status(201).json(result);
+  } else {
+    res.status(400).json({ error: 'unrecognized action' });
+  }
+});
 
 // custom portfolio operations
 app.get('/api/custom-portfolio', (_req, res) => {

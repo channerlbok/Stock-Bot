@@ -1,5 +1,6 @@
 import { ReactElement  } from "react";
-import {useOutletContext} from "react-router-dom";
+import {useOutletContext,useNavigate} from "react-router-dom";
+import emptyUserImage from './media/no-profile-picture-15257_128.png';
 
 export default function Account():ReactElement {
   const {userData,setUserData} = useOutletContext();
@@ -13,6 +14,19 @@ export default function Account():ReactElement {
     <br />
     Profile Picture:<img src={userData.userImage} alt="User profile picture" />
   </p>
-  log out button to be implemented
+  <LogOutButton />
   </>);
 }
+
+function LogOutButton():ReactElement {
+  const navigate = useNavigate();
+  const {userData,setUserData} = useOutletContext();
+  const resetUserContext = () => {
+      setUserData({userName : '',userImage : emptyUserImage});
+      navigate('/',{});
+    }
+  return <button type="button" onClick={resetUserContext}>
+      Log Out
+    </button>
+}
+

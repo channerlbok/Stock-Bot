@@ -1,12 +1,14 @@
-import { ReactElement,useState,ChangeEvent,useContext  } from "react";
-import { useLocation,useNavigate,useOutletContext  } from "react-router-dom";
-import { UserState,UserContext } from './UserContext';
+import { ReactElement,useState,ChangeEvent  } from "react";
+import { useNavigate,Link,useOutletContext  } from "react-router-dom";
 
 export default function Login(): ReactElement  {
 
   return (<>
   <h1>User Log In</h1>
   <LogInForm />
+  <Link to='/createUser'>
+    <h3>Create User?</h3>
+  </Link>
   </>);
 }
 
@@ -68,4 +70,8 @@ function LogInForm():ReactElement {
       <button type="submit">Send</button>
     </form>
   </>);
+}
+
+function CreateUserButon():ReactElement {
+
 }
