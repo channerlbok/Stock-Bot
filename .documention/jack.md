@@ -34,3 +34,9 @@ Reviewed existing code and made a plan to create a basic chart
 
 • Reviewed PR 7
 • Added the Portfolio page
+
+## November 29
+
+• Added chart to the Portfolio page
+• Added functionality to add stocks to MyPortfolio
+•

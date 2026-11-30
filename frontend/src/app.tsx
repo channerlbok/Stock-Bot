@@ -70,12 +70,12 @@ function StockLink(): ReactElement {
 function MyPortfolioLink(): ReactElement {
   const userData = useContext(UserContext);
   if (userData.userName === '') {
-    return <h3>Portfolio</h3>;
+    return <h3>MyPortfolio</h3>;
   } else {
     return (
       <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
         <Link to="/my-portfolio">
-          <h3>Portfolio</h3>
+          <h3>MyPortfolio</h3>
         </Link>
       </div>
     );
