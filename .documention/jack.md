@@ -33,10 +33,10 @@ Reviewed existing code and made a plan to create a basic chart
 ## November 28
 
 • Reviewed PR 7
-• Added the Portfolio page
+• Added the MyPortfolio page
 
 ## November 29
 
 • Added chart to the Portfolio page
 • Added functionality to add stocks to MyPortfolio
-•
+• Added functionality to delete stocks to MyPortfolio
