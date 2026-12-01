@@ -26,7 +26,7 @@ export default function CreateUser(): ReactElement  {
 const useMessage = (): MessageContextType => {
   const context = useContext(MessageContext);
   if (!context) {
-    throw new Error('useMessage must be ug('SELEsed within a MessageProvider');
+    throw new Error('useMessage must be used within a MessageProvider');
   }
   return context;
 };
@@ -36,7 +36,7 @@ const MessageProvider = ({ children }: { children: ReactNode }) => {
 
   return (
     <MessageContext.Provider value={{ message, setMessage }}>
-      {children}g('SELE
+      {children}
     </MessageContext.Provider>
   );
 };
@@ -49,7 +49,7 @@ const MessageDisplay = () => {
 function CreateUserForm():ReactElement {
   const navigate = useNavigate();
   const {userData,setUserData} = useOutletContext();
-  const updateUserData = (newUserName) => {
+  const updateUserData = (newUserName:string) => {
       setUserData({userName : newUserName,userImage : userData.userImage});
     }
   const [formData, setFormData] = useState({

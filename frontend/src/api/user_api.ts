@@ -1,4 +1,5 @@
 //const baseURL : string = "http://localhost:3001/api/user";
+import emptyUserImage from '../media/no-profile-picture-15257_128.png';
 
 import { error } from "node:console";
 
@@ -30,6 +31,14 @@ export async function createUser(user:string,pass:string,email:string,profile_pi
   return await makeAPIcall(headers,payload);
 }
 
+export async function deleteUser(user:string,pass:string) {
+  const headers = new Headers();
+  headers.set('Content-Type', 'application/json');
+  headers.append('action', 'delete');
+  const payload = JSON.stringify({'User':user,'Pass':pass});
+  return await makeAPIcall(headers,payload);
+}
+
 //async function makeAPIcall(url:URL,headers:Headers) {
 async function makeAPIcall(headers:Headers,payload:string) {
   try {
@@ -44,8 +53,11 @@ async function makeAPIcall(headers:Headers,payload:string) {
     } else {
 
       const data = await response.json();
-      //const parsed = JSON.parse(data);
       console.log("returned data:",data);
+      //check for empty profil_pic and replace with default
+      if (data.profile_pic === '') {
+        data.profile_pic = emptyUserImage;
+      }
       return data;
     }
   } catch (error) {

@@ -2,6 +2,7 @@ import { mkdirSync } from 'node:fs';
 import path from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { readFileSync } from 'node:fs';
+import { UserState } from './UserContext.ts';
 //import emptyUserImage from '../../frontend/src/media/no-profile-picture-15257_128.png';
 
 const databasePath =
@@ -26,16 +27,26 @@ db.exec(`
   );
 `);
 
-export const getUser = {
-  const stmt : User = db.get('SELECT username,email,profile_pic,portfolio FROM users WHERE username = ? AND password = ?');
-  return stmt;
+export const getUser = (username: string, password: string) => {
+  const stmt = db.prepare(
+    'SELECT username, email, profile_pic, portfolio FROM users WHERE username = ? AND password = ?'
+  );
+  return stmt.get(username, password);
+};
+
+export const createUser = (username: string, password: string, email:string,profile_pic:any) => {
+  const stmt = db.prepare(
+    'INSERT INTO users (username, password, email, profile_pic) VALUES (?,?,?,?)',
+  );
+  return stmt.run(username,password,email,profile_pic);
 }
 
-export const createUser = db.prepare(
-  'INSERT INTO users (username, password, email, profile_pic) VALUES (?,?,?,?)',
-);
-//TODO: update this 
-export const updateUser = db.prepare(
-  'INSERT INTO users (username, password, email, profile_pic) VALUES (?,?,?,?)',
-);
+export const updateUser = (username: string, password: string, email:string,profile_pic:any) => {
+  const stmt = db.prepare('UPDATE users SET password = ?, email =?, profile_pic = ?) WHERE username = ? AND password = ?',);
+  return stmt.run(password,email,profile_pic,username,password);
+}
 
+export const deleteUser = (username: string, password: string) => {
+  const stmt = db.prepare('DELETE FROM users WHERE username = ? AND password = ?',);
+  return stmt.run(username,password);
+}

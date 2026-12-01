@@ -13,6 +13,7 @@ import {
 import {
   getUser,
   createUser,
+  deleteUser,
 } from './userdb';
 
 const app = express();
@@ -36,7 +37,8 @@ app.post('/api/user', (req, res) => {
       res.status(400).json({ error: 'password must be a string' });
       return;
     }
-    const user = getUser.run(username,password);
+    const user = getUser(username,password);
+    console.log('user data retrieved is:',user);
     res.json(user);
   } else if (action === 'create') {
     console.log("in create action code ",req.body);
@@ -59,10 +61,32 @@ app.post('/api/user', (req, res) => {
     }
 
     try {
-      const result = createUser.run(username,password,email,profile_pic);
+      const result = createUser(username,password,email,profile_pic);
 
       if (result.changes === 0) {
         res.status(409).json({ error: 'This user already exists' });
+        return;
+      }
+      res.status(201).json(result);
+    } catch (error:unknown) {
+      console.log("error content:",error)
+      if (error instanceof Error) {
+        console.error("SQL failed with error message:",error.message);
+        res.status(409).json({ 'error': error.message});
+      } else {
+        res.status(500).json({ 'error': 'Non Error SQL operation'}); 
+      }
+    }
+  } else if (action === 'delete') {
+    console.log("in delete action code ",req.body);
+    const username = req.body?.User;
+    const password = req.body?.Pass;
+
+    try {
+      const result = deleteUser(username,password);
+
+      if (result.changes === 0) {
+        res.status(409).json({ error: 'This User/Pass combo did not exist' });
         return;
       }
       res.status(201).json(result);
