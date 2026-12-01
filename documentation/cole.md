@@ -52,4 +52,6 @@
 
 ## 11-30-26
 
-    worked on this a lot during work.  Technically that's 8 hours, but Im going to chop that down to 4 since I was also working on work work at the time.  Stumbled with URL resolution at first becuase I didnt' realize that there was a "dev proxy" setting set in the package.json.  Cuased a lot of confusion about how I was supposed to resolve URLs.  Also hit a *lot* of roadblocks wiwht the chained errors from the API, to the intermediate API, to displaying them in the REACT.  had to commit before the login page was ready, but I resumed after work and
+    worked on this a lot during work.  Technically that's 8 hours, but Im going to chop that down to 4 since I was also working on work work at the time.  Stumbled with URL resolution at first becuase I didnt' realize that there was a "dev proxy" setting set in the package.json.  Cuased a lot of confusion about how I was supposed to resolve URLs.  Also hit a *lot* of roadblocks wiwht the chained errors from the API, to the intermediate API, to displaying them in the REACT.  had to commit before the login page was ready, but I resumed after work and got the login page working.  I played with getting a delete button intot he Accounts page, but decided against it because I wanted it to pop up a passwrd windw as a verification step and I didn't want to add the extra work to this PR.
+    about 5 hours
+    lines of cade at 1308
