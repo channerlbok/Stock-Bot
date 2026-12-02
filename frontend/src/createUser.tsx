@@ -1,6 +1,6 @@
 import { ReactElement,useState,ChangeEvent,createContext,useContext,ReactNode  } from "react";
 import { useNavigate,Link,useOutletContext  } from "react-router-dom";
-import emptyUserImage from './media/no-profile-picture-15257_128.png';
+const emptyUserImage = '/no-profile-picture-15257_128.png';
 import { createUser } from './api/user_api';
 
 interface MessageContextType {

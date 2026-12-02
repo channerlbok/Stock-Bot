@@ -130,7 +130,3 @@ function LogInForm():ReactElement {
     </form>
   </>);
 }
-
-function CreateUserButon():ReactElement {
-
-}

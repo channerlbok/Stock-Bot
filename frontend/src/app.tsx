@@ -12,7 +12,7 @@ import styles from './main.module.css';
 import Home from "./home";
 import Login from "./login";
 import Stocks from "./stocks";
-import emptyUserImage from './media/no-profile-picture-15257_128.png';
+const emptyUserImage = '/no-profile-picture-15257_128.png';
 import Account from "./account";
 import CreateUser from "./createUser";
 
@@ -21,7 +21,9 @@ import CreateUser from "./createUser";
 function Layout() {
   const [userData, setUserData] = useState<UserState>({
       userName: '',
-      userImage: emptyUserImage
+      userEmail: '',
+      userImage: emptyUserImage,
+      userPortfolio: null,
     });
 
   return (

@@ -15,6 +15,7 @@ import {
   createUser,
   deleteUser,
 } from './userdb';
+const emptyUserImage = '../../frontend/public/no-profile-picture-15257_128.png';
 
 const app = express();
 const port = Number(process.env.PORT ?? 3001);
@@ -29,7 +30,7 @@ app.post('/api/user', (req, res) => {
     console.log("in get action code ",req.body);
     const username = req.body?.User;
     const password = req.body?.Pass;
-    if (typeof username !== 'string' || !password.trim()) {
+    if (typeof username !== 'string' || !username.trim()) {
       res.status(400).json({ error: 'username must be a string' });
       return;
     }
@@ -39,6 +40,11 @@ app.post('/api/user', (req, res) => {
     }
     const user = getUser(username,password);
     console.log('user data retrieved is:',user);
+    if (user === undefined) {
+      res.status(401).json({ error: 'user/pass combination not found' });
+    } else if (user.profile_pic === '') {
+      user.profile_pic = emptyUserImage;
+    }
     res.json(user);
   } else if (action === 'create') {
     console.log("in create action code ",req.body);

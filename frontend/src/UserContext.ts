@@ -1,5 +1,5 @@
 import { createContext } from 'react';
-import emptyUserImage from './media/no-profile-picture-15257_128.png';
+const emptyUserImage = '/no-profile-picture-15257_128.png';
 
 export interface UserState {
   userName: string;

@@ -1,7 +1,7 @@
 import { ReactElement  } from "react";
 import {useOutletContext,useNavigate} from "react-router-dom";
 import { deleteUser } from './api/user_api.ts'
-import emptyUserImage from './media/no-profile-picture-15257_128.png';
+const emptyUserImage = '/no-profile-picture-15257_128.png';
 
 export default function Account():ReactElement {
   const {userData,setUserData} = useOutletContext();
