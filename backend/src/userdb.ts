@@ -1,14 +1,13 @@
 import { mkdirSync } from 'node:fs';
 import path from 'node:path';
-import { DatabaseSync } from 'node:sqlite';
-import { readFileSync } from 'node:fs';
-import { UserState } from './UserContext.ts';
-//import emptyUserImage from '../../frontend/src/media/no-profile-picture-15257_128.png';
-
+import { DatabaseSync, StatementSync, type StatementResultingChanges } from 'node:sqlite';
+const __dirname = import.meta.dirname;
 const databasePath =
   process.env.DATABASE_PATH ?? path.join(__dirname, '../data/users.sqlite');
-
-//const defaultImage : Uint8Array = readFileSync(emptyUserImage);
+const emptyResult: StatementResultingChanges = {
+  changes: 0,
+  lastInsertRowid: 0,
+};
 
 mkdirSync(path.dirname(databasePath), { recursive: true });
 
@@ -28,25 +27,37 @@ db.exec(`
 `);
 
 export const getUser = (username: string, password: string) => {
+  if (username === '' || password === '') {
+    return undefined;
+  }
   const stmt = db.prepare(
     'SELECT username, email, profile_pic, portfolio FROM users WHERE username = ? AND password = ?'
   );
   return stmt.get(username, password);
 };
 
-export const createUser = (username: string, password: string, email:string,profile_pic:any) => {
+export const createUser = (username: string, password: string, email:string,profile_pic:string) => {
+  if (username === '' || password === '' ||  email === '') {
+    return undefined;
+  }
   const stmt = db.prepare(
     'INSERT INTO users (username, password, email, profile_pic) VALUES (?,?,?,?)',
   );
   return stmt.run(username,password,email,profile_pic);
 }
 
-export const updateUser = (username: string, password: string, email:string,profile_pic:any) => {
-  const stmt = db.prepare('UPDATE users SET password = ?, email =?, profile_pic = ?) WHERE username = ? AND password = ?',);
-  return stmt.run(password,email,profile_pic,username,password);
+export const updateUser = (username: string, password: string, email:string,profile_pic:string,portfolio:any) => {
+  if (username === '' || password === '' || email === '') {
+    return undefined;
+  }
+  const stmt = db.prepare('UPDATE users SET password = ?, email =?, profile_pic = ?,portfolio=? WHERE username = ? AND password = ?');
+  return stmt.run(password,email,profile_pic,portfolio,username,password);
 }
 
 export const deleteUser = (username: string, password: string) => {
+  if (username === '' || password === '' ) {
+    return undefined;
+  }
   const stmt = db.prepare('DELETE FROM users WHERE username = ? AND password = ?',);
   return stmt.run(username,password);
 }

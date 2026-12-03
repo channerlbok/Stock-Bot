@@ -8,7 +8,7 @@ import {
   calculatePeriodChanges,
   calculateStatistics,
   summarizePeriods,
-} from '../src/analytics';
+} from '../src/analytics.ts';
 import type { AnalyticsPrice, PeriodChange } from '../src/analytics';
 
 function makePrices(closes: number[]): AnalyticsPrice[] {
