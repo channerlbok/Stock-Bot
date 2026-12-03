@@ -12,15 +12,18 @@ import styles from './main.module.css';
 import Home from "./home";
 import Login from "./login";
 import Stocks from "./stocks";
-import emptyUserImage from './media/no-profile-picture-15257_128.png';
+const emptyUserImage = '/no-profile-picture-15257_128.png';
 import Account from "./account";
+import CreateUser from "./createUser";
 
 
 // 1. Shared Layout Component with a Navigation Bar
 function Layout() {
   const [userData, setUserData] = useState<UserState>({
       userName: '',
-      userImage: emptyUserImage
+      userEmail: '',
+      userImage: emptyUserImage,
+      userPortfolio: null,
     });
 
   return (
@@ -114,6 +117,10 @@ const router = createBrowserRouter([
       {
         path: "stocks",
         element: <Stocks />,
+      },
+      {
+        path: "createUser",
+        element: <CreateUser />,
       }
     ],
   },
