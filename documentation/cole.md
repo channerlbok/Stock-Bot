@@ -55,3 +55,9 @@
     worked on this a lot during work.  Technically that's 8 hours, but Im going to chop that down to 4 since I was also working on work work at the time.  Stumbled with URL resolution at first becuase I didnt' realize that there was a "dev proxy" setting set in the package.json.  Cuased a lot of confusion about how I was supposed to resolve URLs.  Also hit a *lot* of roadblocks wiwht the chained errors from the API, to the intermediate API, to displaying them in the REACT.  had to commit before the login page was ready, but I resumed after work and got the login page working.  I played with getting a delete button intot he Accounts page, but decided against it because I wanted it to pop up a passwrd window as a verification step and I didn't want to add the extra work to this PR.
     about 5 hours
     lines of cade at 1308
+
+## 12-2-26
+
+    merged my PR after letting it sit for a day.  Added the userdb test suite.  Wrestled with SQLite and node:test testing for a bit.  Updated the UserDB several times as a result of testing, because... that's what testing is FOR.
+    about 3 hours
+    lines of code at *more than 1000 so I have stopped tracking*
