@@ -40,3 +40,12 @@ Reviewed existing code and made a plan to create a basic chart
 • Added chart to the Portfolio page
 • Added functionality to add stocks to MyPortfolio
 • Added functionality to delete stocks to MyPortfolio
+
+## December 1
+
+• Researched analytics.ts and planned how to implement in Stocks
+
+## December 3
+
+• Fixed some merge conflicts
+• Added key stats to Stocks. I wanted to add an option to display the moving averages but it's to much work.

@@ -15,6 +15,8 @@ import {
   getStock,
   StockPrice,
   PortfolioStock,
+  StockStatistics,
+  getStockStatistics,
 } from './api/stock_api';
 
 // This component allows users to research stocks and add them to their custom portfolio.
@@ -28,6 +30,9 @@ export default function Stocks(): ReactElement {
   const [prices, setPrices] = useState<StockPrice[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  // State for analytics and statistics
+  const [statistics, setStatistics] = useState<StockStatistics | null>(null);
+  const [statisticsError, setStatisticsError] = useState('');
   // State for custom portfolio
   const [portfolioSymbol, setPortfolioSymbol] = useState('');
   const [portfolio, setPortfolio] = useState<PortfolioStock[]>([]);
@@ -44,6 +49,8 @@ export default function Stocks(): ReactElement {
     setPortfolioMessage('');
     setPortfolioError('');
     setPrices([]);
+    setStatistics(null);
+    setStatisticsError('');
 
     try {
       const stockData = await getStock(symbol);
@@ -51,6 +58,17 @@ export default function Stocks(): ReactElement {
 
       if (stockData.length > 0) {
         setResearchedSymbol(stockData[0].symbol);
+
+        try {
+          const result = await getStockStatistics(stockData[0].symbol);
+          setStatistics(result);
+        } catch (err) {
+          setStatisticsError(
+            err instanceof Error
+              ? err.message
+              : 'Failed to fetch stock statistics.',
+          );
+        }
       }
     } catch (err) {
       if (err instanceof Error) {
@@ -114,6 +132,61 @@ export default function Stocks(): ReactElement {
             />
           </LineChart>
         </ResponsiveContainer>
+      )}
+      {statisticsError && <p role="alert">{statisticsError}</p>}
+
+      {statistics && (
+        <section aria-labelledby="key-stats-heading">
+          <h2 id="key-stats-heading">Key stats</h2>
+          <p>
+            Monthly history: {statistics.from} to {statistics.to}
+          </p>
+
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))',
+              gap: '12px',
+            }}
+          >
+            <article>
+              <h3>Overall change</h3>
+              <p>
+                {statistics.priceChange >= 0 ? '+' : '-'}$
+                {Math.abs(statistics.priceChange).toFixed(2)}
+                {' ('}
+                {statistics.percentageChange === null
+                  ? 'N/A'
+                  : `${statistics.percentageChange.toFixed(2)}%`}
+                {')'}
+              </p>
+            </article>
+
+            <article>
+              <h3>Highest price</h3>
+              <p>${statistics.highestPrice.toFixed(2)}</p>
+            </article>
+
+            <article>
+              <h3>Lowest price</h3>
+              <p>${statistics.lowestPrice.toFixed(2)}</p>
+            </article>
+
+            <article>
+              <h3>Average closing price</h3>
+              <p>${statistics.averageClosingPrice.toFixed(2)}</p>
+            </article>
+
+            <article>
+              <h3>Maximum drawdown</h3>
+              <p>
+                {statistics.maximumDrawdown.percentage === null
+                  ? 'N/A'
+                  : `${statistics.maximumDrawdown.percentage.toFixed(2)}%`}
+              </p>
+            </article>
+          </div>
+        </section>
       )}
       {researchedSymbol && (
         <>

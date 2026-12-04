@@ -1,4 +1,19 @@
 // Interfaces
+export interface StockStatistics {
+  symbol: string;
+  interval: 'monthly';
+  from: string;
+  to: string;
+  priceChange: number;
+  percentageChange: number | null;
+  averageClosingPrice: number;
+  highestPrice: number;
+  lowestPrice: number;
+  maximumDrawdown: {
+    percentage: number | null;
+  };
+}
+
 export interface StockPrice {
   symbol: string;
   trade_date: string;
@@ -37,6 +52,26 @@ export async function getStock(ticker: string): Promise<StockPrice[]> {
     throw new Error(body.error || 'Failed to fetch stock prices.');
   }
 
+  return await response.json();
+}
+
+export async function getStockStatistics(
+  ticker: string,
+): Promise<StockStatistics> {
+  const symbol = ticker.trim().toUpperCase();
+
+  if (!symbol) {
+    throw new Error('Please enter a valid stock symbol.');
+  }
+
+  const response = await fetch(
+    `/api/stocks/${encodeURIComponent(symbol)}/statistics`,
+  );
+
+  if (!response.ok) {
+    const body = await response.json();
+    throw new Error(body.error || 'Failed to fetch stock statistics.');
+  }
   return await response.json();
 }
 
