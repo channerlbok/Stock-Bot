@@ -12,25 +12,19 @@ import styles from './main.module.css';
 import Home from './home';
 import Login from './login';
 import Stocks from './stocks';
-import emptyUserImage from './media/no-profile-picture-15257_128.png';
 import Account from './account';
 import MyPortfolio from './my_portfolio';
-import Home from "./home";
-import Login from "./login";
-import Stocks from "./stocks";
 const emptyUserImage = '/no-profile-picture-15257_128.png';
-import Account from "./account";
-import CreateUser from "./createUser";
-
+import CreateUser from './createUser';
 
 // 1. Shared Layout Component with a Navigation Bar
 function Layout() {
   const [userData, setUserData] = useState<UserState>({
-      userName: '',
-      userEmail: '',
-      userImage: emptyUserImage,
-      userPortfolio: null,
-    });
+    userName: '',
+    userEmail: '',
+    userImage: emptyUserImage,
+    userPortfolio: null,
+  });
 
   return (
     <div style={{ fontFamily: 'Arial, sans-serif', padding: '20px' }}>
@@ -151,9 +145,7 @@ const router = createBrowserRouter([
         path: 'my-portfolio',
         element: <MyPortfolio />,
       },
-        path: "createUser",
-        element: <CreateUser />,
-      }
+      { path: 'createUser', element: <CreateUser /> },
     ],
   },
   {
