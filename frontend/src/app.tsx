@@ -1,14 +1,20 @@
-import { ReactElement, useState, useContext  } from "react";
+import { ReactElement, useState, useContext } from 'react';
 import {
   createBrowserRouter,
   RouterProvider,
   Link,
   useLocation,
   Outlet,
-  useOutletContext 
-} from "react-router-dom";
-import { UserState,UserContext } from './UserContext';
+  useOutletContext,
+} from 'react-router-dom';
+import { UserState, UserContext } from './UserContext';
 import styles from './main.module.css';
+import Home from './home';
+import Login from './login';
+import Stocks from './stocks';
+import emptyUserImage from './media/no-profile-picture-15257_128.png';
+import Account from './account';
+import MyPortfolio from './my_portfolio';
 import Home from "./home";
 import Login from "./login";
 import Stocks from "./stocks";
@@ -27,27 +33,28 @@ function Layout() {
     });
 
   return (
-    <div style={{ fontFamily: "Arial, sans-serif", padding: "20px" }}>
+    <div style={{ fontFamily: 'Arial, sans-serif', padding: '20px' }}>
       <nav
         style={{
-          display: "flex",
-          gap: "15px",
-          marginBottom: "20px",
-          borderBottom: "1px solid #ccc",
-          paddingBottom: "10px",
+          display: 'flex',
+          gap: '15px',
+          marginBottom: '20px',
+          borderBottom: '1px solid #ccc',
+          paddingBottom: '10px',
         }}
       >
-        <Link to='/'>
+        <Link to="/">
           <h1>StockPile</h1>
         </Link>
         <UserContext value={userData}>
           <StockLink />
+          <MyPortfolioLink />
           <LoginLInk />
         </UserContext>
       </nav>
       <main className={styles.container}>
         {/* The Outlet component dynamically renders the active child route */}
-        <Outlet context={{ userData, setUserData }}/>
+        <Outlet context={{ userData, setUserData }} />
       </main>
     </div>
   );
@@ -56,42 +63,64 @@ function Layout() {
 // 2. Individual Page Components
 function StockLink(): ReactElement {
   const userData = useContext(UserContext);
-  if (userData.userName==='') {
-    return (<h3>Stocks</h3>);
+  if (userData.userName === '') {
+    return <h3>Stocks</h3>;
   } else {
-    return (<div style={{ display: 'flex', justifyContent: 'flex-end' }}>
-          <Link to='/stocks'>
-            <h3>Stocks</h3>
-          </Link>
-        </div>);
+    return (
+      <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
+        <Link to="/stocks">
+          <h3>Stocks</h3>
+        </Link>
+      </div>
+    );
+  }
+}
+
+function MyPortfolioLink(): ReactElement {
+  const userData = useContext(UserContext);
+  if (userData.userName === '') {
+    return <h3>MyPortfolio</h3>;
+  } else {
+    return (
+      <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
+        <Link to="/my-portfolio">
+          <h3>MyPortfolio</h3>
+        </Link>
+      </div>
+    );
   }
 }
 
 function LoginLInk(): ReactElement {
   const userData = useContext(UserContext);
-  if (userData.userName==='') {
+  if (userData.userName === '') {
     console.log('userName was empty');
-    return (<div style={{ display: 'flex', justifyContent: 'flex-end' }}>
-          <Link to='/login' state={ userData }>
-            <img src={userData.userImage}></img>Login
-          </Link>
-        </div>);
+    return (
+      <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
+        <Link to="/login" state={userData}>
+          <img src={userData.userImage}></img>Login
+        </Link>
+      </div>
+    );
   } else {
     console.log('userName was ' + userData.userName);
-    return (<div style={{ display: 'flex', justifyContent: 'flex-end' }}>
-          <Link to='/account'>
-            <img src={userData.userImage}></img>{userData.userName}
-          </Link>
-        </div>);
+    return (
+      <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
+        <Link to="/account">
+          <img src={userData.userImage}></img>
+          {userData.userName}
+        </Link>
+      </div>
+    );
   }
 }
 
 function NotFound() {
   return (
-    <div style={{ textAlign: "center", marginTop: "50px" }}>
+    <div style={{ textAlign: 'center', marginTop: '50px' }}>
       <h1>🚫 404 - Page Not Found</h1>
       <p>Sorry, the page you are looking for does not exist.</p>
-      <Link to='/'>Return to Home</Link>
+      <Link to="/">Return to Home</Link>
     </div>
   );
 }
@@ -99,7 +128,7 @@ function NotFound() {
 // 3. Define the Router and its 4 Main Routes
 const router = createBrowserRouter([
   {
-    path: "/",
+    path: '/',
     element: <Layout />, // Wraps children with navigation UI
     children: [
       {
@@ -107,25 +136,28 @@ const router = createBrowserRouter([
         element: <Home />,
       },
       {
-        path: "login",
+        path: 'login',
         element: <Login />,
       },
       {
-        path: "account",
+        path: 'account',
         element: <Account />,
       },
       {
-        path: "stocks",
+        path: 'stocks',
         element: <Stocks />,
       },
       {
+        path: 'my-portfolio',
+        element: <MyPortfolio />,
+      },
         path: "createUser",
         element: <CreateUser />,
       }
     ],
   },
   {
-    path: "*", // Catch-all route for any undefined paths
+    path: '*', // Catch-all route for any undefined paths
     element: <NotFound />,
   },
 ]);

@@ -87,3 +87,9 @@ export const insertCustomPortfolio = db.prepare(`
 
 export const deleteCustomPortfolio = db.prepare(`
   DELETE FROM custom_portfolio WHERE symbol = ?`);
+
+export const getCustomPortfolioPrices = db.prepare(`
+  SELECT cp.symbol, sp.trade_date, sp.close
+  FROM custom_portfolio AS cp
+  JOIN stock_prices AS sp ON SP.symbol = cp.symbol
+  ORDER BY sp.trade_date, cp.symbol`);
