@@ -1,14 +1,51 @@
-import { ReactElement,useState,ChangeEvent,useContext  } from "react";
-import { useLocation,useNavigate,useOutletContext  } from "react-router-dom";
-import { UserState,UserContext } from './UserContext';
+import { ReactElement,useState,ChangeEvent,createContext,useContext,ReactNode  } from "react";
+import { useNavigate,Link,useOutletContext  } from "react-router-dom";
+import { getUser } from './api/user_api';
+
+interface MessageContextType {
+  message: string;
+  setMessage: (newMessage: string) => void;
+}
+
+const MessageContext = createContext<MessageContextType | undefined>(undefined);
 
 export default function Login(): ReactElement  {
 
   return (<>
   <h1>User Log In</h1>
-  <LogInForm />
+  <MessageProvider>
+    <LogInForm />
+    <MessageDisplay />
+  </MessageProvider>
+  <Link to='/createUser'>
+    <h3>Create User?</h3>
+  </Link>
+  
   </>);
 }
+
+const useMessage = (): MessageContextType => {
+  const context = useContext(MessageContext);
+  if (!context) {
+    throw new Error('useMessage must be used within a MessageProvider');
+  }
+  return context;
+};
+
+const MessageProvider = ({ children }: { children: ReactNode }) => {
+  const [message, setMessage] = useState<string>('');
+
+  return (
+    <MessageContext.Provider value={{ message, setMessage }}>
+      {children}
+    </MessageContext.Provider>
+  );
+};
+
+const MessageDisplay = () => {
+  const { message } = useMessage();
+  return <h2 style={{color:'red'}}>{message}</h2>;
+};
 
 function LogInForm():ReactElement {
   const navigate = useNavigate();
@@ -20,6 +57,7 @@ function LogInForm():ReactElement {
     username: '',
     password: ''
   });
+  const { setMessage } = useMessage();
 
     const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
@@ -29,13 +67,36 @@ function LogInForm():ReactElement {
     }));
   };
 
-    const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault(); // Prevents the page from refreshing
     console.log('Submitted Data:', formData);
-    //TODO: This is a stub for an actual API call to be implemented later
-    updateUserData(formData.username);
-    navigate('/',{});
-    //end stub
+        try {
+          const submitUserResult = await getUser(
+            formData.username,
+            formData.password
+          );
+          console.log('there was a result:',submitUserResult);
+          if (submitUserResult?.error) {
+            
+            console.log('there was an error:',submitUserResult.error);
+            if (submitUserResult.error === 'UNIQUE constraint failed: users.email') {
+              setMessage('This email is already in use, please use the password recovery option');
+            } else if (submitUserResult.error === 'UNIQUE constraint failed: users.username') {
+              setMessage('This username is already in use, please use the password recovery option');
+            } else {
+              setMessage('An Unknown error occurred, please contact support');
+            }
+          } else {
+            updateUserData(formData.username);
+            navigate('/',{});
+          }
+        } catch (error) {
+          if (error instanceof Error) {
+            console.error('there was an error:',error);
+          } else {
+            console.error('there was an error that was not of type Error:',typeof error);
+          }
+        }
   };
 
   return (

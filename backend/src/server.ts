@@ -14,11 +14,105 @@ import {
   deleteCustomPortfolio,
   getCustomPortfolioPrices,
 } from './db';
+import {
+  getUser,
+  createUser,
+  deleteUser,
+} from './userdb';
+const emptyUserImage = '../../frontend/public/no-profile-picture-15257_128.png';
 
 const app = express();
 const port = Number(process.env.PORT ?? 3001);
 
 app.use(express.json());
+
+// user operations
+app.post('/api/user', (req, res) => {
+  const action = req.headers['action'];
+  console.log("request action is ",action, " and its type is ",typeof action);
+  if (action === 'get') {
+    console.log("in get action code ",req.body);
+    const username = req.body?.User;
+    const password = req.body?.Pass;
+    if (typeof username !== 'string' || !username.trim()) {
+      res.status(400).json({ error: 'username must be a string' });
+      return;
+    }
+    if (typeof password !== 'string' || !password.trim()) {
+      res.status(400).json({ error: 'password must be a string' });
+      return;
+    }
+    const user = getUser(username,password);
+    console.log('user data retrieved is:',user);
+    if (user === undefined) {
+      res.status(401).json({ error: 'user/pass combination not found' });
+    } else if (user.profile_pic === '') {
+      user.profile_pic = emptyUserImage;
+    }
+    res.json(user);
+  } else if (action === 'create') {
+    console.log("in create action code ",req.body);
+    const username = req.body?.User;
+    const password = req.body?.Pass;
+    const email = req.body?.Email;
+    const profile_pic = req.body?.Profile_Pic;
+
+    if (typeof username !== 'string' || !username.trim()) {
+      res.status(400).json({ error: 'username must be a string' });
+      return;
+    }
+    if (typeof password !== 'string' || !password.trim()) {
+      res.status(400).json({ error: 'password must be a string' });
+      return;
+    }
+    if (typeof email !== 'string' || !email.trim()) {
+      res.status(400).json({ error: 'email must be a string' });
+      return;
+    }
+
+    try {
+      const result = createUser(username,password,email,profile_pic);
+
+      if (result.changes === 0) {
+        res.status(409).json({ error: 'This user already exists' });
+        return;
+      }
+      res.status(201).json(result);
+    } catch (error:unknown) {
+      console.log("error content:",error)
+      if (error instanceof Error) {
+        console.error("SQL failed with error message:",error.message);
+        res.status(409).json({ 'error': error.message});
+      } else {
+        res.status(500).json({ 'error': 'Non Error SQL operation'}); 
+      }
+    }
+  } else if (action === 'delete') {
+    console.log("in delete action code ",req.body);
+    const username = req.body?.User;
+    const password = req.body?.Pass;
+
+    try {
+      const result = deleteUser(username,password);
+
+      if (result.changes === 0) {
+        res.status(409).json({ error: 'This User/Pass combo did not exist' });
+        return;
+      }
+      res.status(201).json(result);
+    } catch (error:unknown) {
+      console.log("error content:",error)
+      if (error instanceof Error) {
+        console.error("SQL failed with error message:",error.message);
+        res.status(409).json({ 'error': error.message});
+      } else {
+        res.status(500).json({ 'error': 'Non Error SQL operation'}); 
+      }
+    }
+  } else {
+    res.status(400).json({ error: 'unrecognized action' });
+  }
+});
 
 // custom portfolio operations
 
