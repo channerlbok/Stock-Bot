@@ -1,3 +1,4 @@
+import styles from './main.module.css';
 import { useEffect, useState } from 'react';
 import {
   getCustomPortfolioChartData,
@@ -59,19 +60,26 @@ export default function MyPortfolio() {
     }
   }
 
-  if (loading) return <p>Loading portfolio…</p>;
+  if (loading) return <p role="status">Loading portfolio…</p>;
   if (error) return <p role="alert">{error}</p>;
 
   if (!portfolio || portfolio.symbols.length === 0) {
     return (
-      <main>
-        <h1>MyPortfolio</h1>
-        <p>Your portfolio is empty. Add a stock from the Stocks page.</p>
-      </main>
+      <section>
+        <header className={styles.pageHeading}>
+          <span className={styles.eyebrow}>Your watchlist</span>
+          <h1>My Portfolio</h1>
+          <p>Compare monthly price history for the stocks you follow.</p>
+        </header>
+        <div className={styles.emptyState}>
+          <h2>No stocks yet</h2>
+          <p>Add a stock from the Stocks page to start comparing.</p>
+        </div>
+      </section>
     );
   }
   const lineColors = [
-    '#8884d8',
+    '#5eead4',
     '#82ca9d',
     '#ff7300',
     '#0088fe',
@@ -89,35 +97,43 @@ export default function MyPortfolio() {
     '#dc3545',
   ];
   return (
-    <main>
-      <h1>MyPortfolio</h1>
-      <ResponsiveContainer width="100%" height={400}>
-        <LineChart data={portfolio.data}>
-          <CartesianGrid strokeDasharray="3 3" />
-          <XAxis dataKey="trade_date" />
-          <YAxis />
-          <Tooltip />
-          <Legend />
+    <section>
+      <header className={styles.pageHeading}>
+        <span className={styles.eyebrow}>Your watchlist</span>
+        <h1>My Portfolio</h1>
+        <p>Compare monthly price history for the stocks you follow.</p>
+      </header>
+      <div className={styles.chartCard}>
+        <ResponsiveContainer width="100%" height={400}>
+          <LineChart data={portfolio.data}>
+            <CartesianGrid strokeDasharray="3 3" stroke="#334155" vertical={false} />
+            <XAxis dataKey="trade_date" stroke="#a6b4c8" tick={{ fontSize: 12 }} minTickGap={48} />
+            <YAxis stroke="#a6b4c8" tick={{ fontSize: 12 }} width={65} />
+            <Tooltip contentStyle={{ background: '#1e293b', borderColor: '#52617a', color: '#f1f5f9' }} />
+            <Legend />
 
-          {portfolio.symbols.map((symbol, index) => (
-            <Line
-              key={symbol}
-              type="monotone"
-              dataKey={symbol}
-              name={symbol}
-              stroke={lineColors[index % lineColors.length]}
-              dot={false}
-            />
-          ))}
-        </LineChart>
-      </ResponsiveContainer>
+            {portfolio.symbols.map((symbol, index) => (
+              <Line
+                key={symbol}
+                type="monotone"
+                dataKey={symbol}
+                name={symbol}
+                stroke={lineColors[index % lineColors.length]}
+                dot={false}
+                strokeWidth={2}
+              />
+            ))}
+          </LineChart>
+        </ResponsiveContainer>
+      </div>
       {removeError && <p role="alert">{removeError}</p>}
 
-      <ul>
+      <ul className={styles.portfolioList}>
         {portfolio.symbols.map((symbol) => (
           <li key={symbol}>
             {symbol}{' '}
             <button
+              className={styles.removeButton}
               type="button"
               onClick={() => handleRemove(symbol)}
               disabled={removeSymbol !== null}
@@ -127,6 +143,6 @@ export default function MyPortfolio() {
           </li>
         ))}
       </ul>
-    </main>
+    </section>
   );
 }

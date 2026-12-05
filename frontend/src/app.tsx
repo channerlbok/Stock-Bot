@@ -3,6 +3,7 @@ import {
   createBrowserRouter,
   RouterProvider,
   Link,
+  NavLink,
   useLocation,
   Outlet,
   useOutletContext,
@@ -27,17 +28,9 @@ function Layout() {
   });
 
   return (
-    <div style={{ fontFamily: 'Arial, sans-serif', padding: '20px' }}>
-      <nav
-        style={{
-          display: 'flex',
-          gap: '15px',
-          marginBottom: '20px',
-          borderBottom: '1px solid #ccc',
-          paddingBottom: '10px',
-        }}
-      >
-        <Link to="/">
+    <div className={styles.shell}>
+      <nav className={styles.navigation} aria-label="Main navigation">
+        <Link to="/" className={styles.brand}>
           <h1>StockPile</h1>
         </Link>
         <UserContext value={userData}>
@@ -58,13 +51,13 @@ function Layout() {
 function StockLink(): ReactElement {
   const userData = useContext(UserContext);
   if (userData.userName === '') {
-    return <h3>Stocks</h3>;
+    return <h3 className={`${styles.navLink} ${styles.disabledLink}`}>Stocks</h3>;
   } else {
     return (
-      <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
-        <Link to="/stocks">
+      <div className={styles.navItem}>
+        <NavLink to="/stocks" className={styles.navLink}>
           <h3>Stocks</h3>
-        </Link>
+        </NavLink>
       </div>
     );
   }
@@ -73,13 +66,13 @@ function StockLink(): ReactElement {
 function MyPortfolioLink(): ReactElement {
   const userData = useContext(UserContext);
   if (userData.userName === '') {
-    return <h3>MyPortfolio</h3>;
+    return <h3 className={`${styles.navLink} ${styles.disabledLink}`}>My Portfolio</h3>;
   } else {
     return (
-      <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
-        <Link to="/my-portfolio">
-          <h3>MyPortfolio</h3>
-        </Link>
+      <div className={styles.navItem}>
+        <NavLink to="/my-portfolio" className={styles.navLink}>
+          <h3>My Portfolio</h3>
+        </NavLink>
       </div>
     );
   }
@@ -88,22 +81,20 @@ function MyPortfolioLink(): ReactElement {
 function LoginLInk(): ReactElement {
   const userData = useContext(UserContext);
   if (userData.userName === '') {
-    console.log('userName was empty');
     return (
-      <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
-        <Link to="/login" state={userData}>
-          <img src={userData.userImage}></img>Login
-        </Link>
+      <div className={styles.navItem}>
+        <NavLink to="/login" state={userData} className={styles.navLink}>
+          <img className={styles.avatar} src={userData.userImage} alt="" />Log in
+        </NavLink>
       </div>
     );
   } else {
-    console.log('userName was ' + userData.userName);
     return (
-      <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
-        <Link to="/account">
-          <img src={userData.userImage}></img>
+      <div className={styles.navItem}>
+        <NavLink to="/account" className={styles.navLink}>
+          <img className={styles.avatar} src={userData.userImage} alt="" />
           {userData.userName}
-        </Link>
+        </NavLink>
       </div>
     );
   }

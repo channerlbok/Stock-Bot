@@ -1,37 +1,42 @@
-import { ReactElement } from "react";
+import { ReactElement } from 'react';
+import { Link } from 'react-router-dom';
+import styles from './main.module.css';
 
-export default function Home():ReactElement {
-  return (<>
-    <h1>Home Page</h1>
-    <CompanyAdvert />
-    <CompanyPricing />
-    </>);
-}
-
-function CompanyAdvert():ReactElement {
+export default function Home(): ReactElement {
   return (
     <>
-    <h1>Why you need StockPile</h1>
-    <p>
-      StockPile grabs data from a number of diiffernt Stock sources and compiles them together into one easy to read data source.  
-      This gives you the benefits of multiple different platforms for only one subscription price!
-      Also, we provide some novel computational advice that other platforms do not have acces to.
-    </p>
+      <CompanyAdvert />
+      <CompanyPricing />
     </>
   );
 }
 
-function CompanyPricing():ReactElement {
+function CompanyAdvert(): ReactElement {
   return (
-    <>
-    <h1>StockPile is Affordable!</h1>
-    <p>
-      Stockpile offers a number of pricing plans ranging from Free&trade; plans all the way to the Stock Mogul's Premium Plan.
-      Our Free&trade; gives you access to all data already on our servers, but does not include real time updates and new analytics.
-      Our Stock Mogul's Premuim Plan includes real time updates, automatic analytics, and any requested analytics.
-    </p>
-    <small>The Free plan actaully costs $50 USD a month, but we courteously take that fee directly from your monthly earnings first, 
-      and only bill if your earnings don't cover the fee.</small>
-    </>
+    <section className={styles.hero}>
+      <span className={styles.eyebrow}>Research. Compare. Track.</span>
+      <h1>A clearer view of your stocks.</h1>
+      <p>Explore historical prices, understand the numbers, and keep the stocks you follow together in StockPile.</p>
+      <Link to="/login" className={styles.primaryLink}>Get started →</Link>
+    </section>
+  );
+}
+
+function CompanyPricing(): ReactElement {
+  return (
+    <section className={styles.featureGrid} aria-label="StockPile features">
+      <article className={styles.card}>
+        <h2>Explore the history</h2>
+        <p>Search by symbol and see monthly closing prices on an interactive chart.</p>
+      </article>
+      <article className={styles.card}>
+        <h2>Understand the numbers</h2>
+        <p>Review price changes, average closing prices, highs, lows, and maximum drawdown.</p>
+      </article>
+      <article className={styles.card}>
+        <h2>Compare your stocks</h2>
+        <p>Add symbols to My Portfolio and compare their price history in one place.</p>
+      </article>
+    </section>
   );
 }
