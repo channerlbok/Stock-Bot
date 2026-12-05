@@ -1,6 +1,6 @@
 ## November 14 and 15
 
-Reviewed existing code and made a plan to implement the Aplha Vantage calls
+Reviewed existing code and made a plan to implement the Alpha Vantage calls
 
 ## November 16
 
@@ -48,4 +48,21 @@ Reviewed existing code and made a plan to create a basic chart
 ## December 3
 
 • Fixed some merge conflicts
-• Added key stats to Stocks. I wanted to add an option to display the moving averages but it's to much work.
+• Added key stats to Stocks. I wanted to add an option to display the moving averages but it's too much work.
+
+## December 4
+
+• Added tests
+
+## Current project structure and data flow
+
+The current codebase uses a React frontend with React Router and Recharts, and a TypeScript backend using Express. The frontend calls the backend through `/api` endpoints. In local development, the frontend package is configured to proxy those requests to the backend at `http://localhost:3001`.
+
+The backend uses Node.js's built-in SQLite module to save stock symbols, monthly prices, and custom portfolio symbols. When a requested stock has no saved prices, the backend requests monthly time-series data from Alpha Vantage using an API key from the backend environment, then saves the results to SQLite. The backend calculates stock statistics from saved prices, and the frontend displays price history and portfolio charts with Recharts.
+
+## Repository and deployment
+
+- GitHub repository: https://github.com/channerlbok/Stock-Bot
+- Deployed application:
+
+## External sources used
