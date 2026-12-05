@@ -1,9 +1,9 @@
 import { mkdirSync } from 'node:fs';
 import path from 'node:path';
 import { DatabaseSync, StatementSync, type StatementResultingChanges } from 'node:sqlite';
-const __dirname = import.meta.dirname;
+const dataDirectory = process.env.DATA_DIRECTORY ?? path.join(__dirname, '../data');
 const databasePath =
-  process.env.DATABASE_PATH ?? path.join(__dirname, '../data/users.sqlite');
+  process.env.USERS_DATABASE_PATH ?? path.join(dataDirectory, 'users.sqlite');
 const emptyResult: StatementResultingChanges = {
   changes: 0,
   lastInsertRowid: 0,
