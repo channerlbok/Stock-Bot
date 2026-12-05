@@ -1,3 +1,6 @@
+GitHub: https://github.com/channerlbok/Stock-Bot
+Deployed site: https://stockpile-lds9.onrender.com
+
 ## November 9
 Set up the Express backend with TypeScript and npm dependencies. Created the server entry file, added setup instructions, and configured .gitignore to exclude dependencies, environment files, and build output.
 
@@ -19,6 +22,14 @@ Checked the analytics endpoint with the new chart and portfolio backend changes.
 
 Added 34 unit tests for the analytics and date validation functions using Node's test runner and tsx. The tests cover calculations, zero prices, missing history, moving averages, drawdowns, and invalid dates. All tests pass using sample data. Also checked the statistics endpoint's date filters and error responses.
 
+## December 4
+Styled the React frontend using the existing CSS Module. Added a dark theme, responsive layouts, and consistent styling for navigation, forms, stock charts, statistics cards, and portfolio buttons. Updated the home page text and checked the layouts at desktop and mobile sizes.
+
+## December 5
+Set up Render to serve the React build and Express API from one service. Added production build and start commands, a health endpoint, and persistent storage for the SQLite databases. Fixed a missing lockfile entry so dependencies could install cleanly on Render.
+
+Tested the deployment from a separate branch before merging it into main, then switched Render to main with automatic deployments. 
+
 ## Sources and tools
 Used Express, Node.js’s SQLite module, TypeScript, tsx, npm, PowerShell, and GitHub. Consulted the Express, Node.js SQLite, and Alpha Vantage documentation.
 https://expressjs.com/
@@ -29,3 +40,10 @@ Used Node's test and assertion documentation for the unit-test suite. Formula re
 https://nodejs.org/api/test.html
 https://nodejs.org/api/assert.html
 https://openai.com/codex/
+
+Used React CSS Modules and Recharts for the frontend, and Render for hosting. Consulted Render's Blueprint, persistent disk, and Node version documentation.
+https://react.dev/
+https://recharts.org/
+https://render.com/docs/blueprint-spec
+https://render.com/docs/disks
+https://render.com/docs/node-version
