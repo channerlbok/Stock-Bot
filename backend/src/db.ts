@@ -2,8 +2,9 @@ import { mkdirSync } from 'node:fs';
 import path from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 
+const dataDirectory = process.env.DATA_DIRECTORY ?? path.join(__dirname, '../data');
 const databasePath =
-  process.env.DATABASE_PATH ?? path.join(__dirname, '../data/stocks.sqlite');
+  process.env.DATABASE_PATH ?? path.join(dataDirectory, 'stocks.sqlite');
 
 mkdirSync(path.dirname(databasePath), { recursive: true });
 

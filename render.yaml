@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: stockpile
+    runtime: node
+    plan: 0.5c-512mb
+    buildCommand: npm ci --prefix backend --include=dev && npm ci --prefix frontend --include=dev && npm run build --prefix frontend && npm run build --prefix backend
+    startCommand: npm start --prefix backend
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: 22.14.0
+      - key: DATA_DIRECTORY
+        value: /var/data
+      - key: ALPHA_VANTAGE_API_KEY
+        sync: false
+    disk:
+      name: stockpile-data
+      mountPath: /var/data
+      sizeGB: 1
