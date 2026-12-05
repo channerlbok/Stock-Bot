@@ -1,3 +1,4 @@
+import styles from './main.module.css';
 import { ReactElement,useState,ChangeEvent,createContext,useContext,ReactNode  } from "react";
 import { useNavigate,Link,useOutletContext  } from "react-router-dom";
 const emptyUserImage = '/no-profile-picture-15257_128.png';
@@ -12,15 +13,18 @@ const MessageContext = createContext<MessageContextType | undefined>(undefined);
 
 export default function CreateUser(): ReactElement  {
 
-  return (<>
-  <h1>Create User</h1>
-  <MessageProvider>
-    <CreateUserForm />
+  return (
+    <section className={styles.authCard}>
+      <h1>Create an account</h1>
+      <p>Get started with StockPile.</p>
+      <MessageProvider>
+        <CreateUserForm />
   
-    <MessageDisplay />
-  </MessageProvider>
+        <MessageDisplay />
+      </MessageProvider>
   
-  </>);
+    </section>
+  );
 }
 
 const useMessage = (): MessageContextType => {
@@ -43,7 +47,7 @@ const MessageProvider = ({ children }: { children: ReactNode }) => {
 
 const MessageDisplay = () => {
   const { message } = useMessage();
-  return <h2 style={{color:'red'}}>{message}</h2>;
+  return <p role="alert">{message}</p>;
 };
 
 function CreateUserForm():ReactElement {
@@ -140,7 +144,7 @@ function CreateUserForm():ReactElement {
       </div>
 
       <div>
-        <label htmlFor="Profile Picture">Link to profile picture?</label>
+        <label htmlFor="profile_pic">Link to profile picture?</label>
         <input
           type="url"
           id="profile_pic"
@@ -149,7 +153,7 @@ function CreateUserForm():ReactElement {
         />
       </div>
 
-      <button type="submit">Send</button>
+      <button type="submit">Create account</button>
     </form>
   </>);
 }

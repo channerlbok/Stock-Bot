@@ -1,3 +1,4 @@
+import styles from './main.module.css';
 import { ReactElement  } from "react";
 import {useOutletContext,useNavigate} from "react-router-dom";
 import { deleteUser } from './api/user_api.ts'
@@ -8,7 +9,7 @@ export default function Account():ReactElement {
   const updateUserData = (newUserName) => {
       setUserData({userName : newUserName,userImage : userData.userImage});
     }
-  return (<>
+  return (<section className={styles.accountCard}>
   <h1>Account Details</h1>
   <p>
     username: {userData.userName}
@@ -16,7 +17,7 @@ export default function Account():ReactElement {
     Profile Picture:<img src={userData.userImage} alt="User profile picture" />
   </p>
   <LogOutButton />
-  </>);
+  </section>);
 }
 
 function LogOutButton():ReactElement {

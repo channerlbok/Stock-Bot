@@ -1,3 +1,4 @@
+import styles from './main.module.css';
 import { ReactElement,useState,ChangeEvent,createContext,useContext,ReactNode  } from "react";
 import { useNavigate,Link,useOutletContext  } from "react-router-dom";
 import { getUser } from './api/user_api';
@@ -11,17 +12,20 @@ const MessageContext = createContext<MessageContextType | undefined>(undefined);
 
 export default function Login(): ReactElement  {
 
-  return (<>
-  <h1>User Log In</h1>
-  <MessageProvider>
-    <LogInForm />
-    <MessageDisplay />
-  </MessageProvider>
-  <Link to='/createUser'>
-    <h3>Create User?</h3>
-  </Link>
+  return (
+    <section className={styles.authCard}>
+      <h1>Log in</h1>
+      <p>Welcome back to StockPile.</p>
+      <MessageProvider>
+        <LogInForm />
+        <MessageDisplay />
+      </MessageProvider>
+      <Link to='/createUser'>
+        <h3>New here? Create an account</h3>
+      </Link>
   
-  </>);
+    </section>
+  );
 }
 
 const useMessage = (): MessageContextType => {
@@ -44,7 +48,7 @@ const MessageProvider = ({ children }: { children: ReactNode }) => {
 
 const MessageDisplay = () => {
   const { message } = useMessage();
-  return <h2 style={{color:'red'}}>{message}</h2>;
+  return <p role="alert">{message}</p>;
 };
 
 function LogInForm():ReactElement {
@@ -126,7 +130,7 @@ function LogInForm():ReactElement {
         />
       </div>
 
-      <button type="submit">Send</button>
+      <button type="submit">Log in</button>
     </form>
   </>);
 }
