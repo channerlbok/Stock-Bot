@@ -137,3 +137,41 @@ To test fetching prices, open `http://localhost:3001/api/stocks/AAPL/prices` in 
 ```powershell
 Invoke-RestMethod -Uri http://localhost:3001/api/stocks/AAPL/prices
 ```
+
+
+### Render deployment
+
+The `render.yaml` file runs React and Express as one Node web service with a 1 GB
+persistent disk. It uses the paid 0.5 CPU / 512 MB service plan. Review the service and disk
+costs in Render before deploying.
+
+1. In Render, choose **New > Blueprint** and connect the Stock-Bot GitHub repository.
+2. Select the branch containing `render.yaml` and review the service settings.
+3. Enter `ALPHA_VANTAGE_API_KEY` when prompted. Keep the key out of Git.
+4. Deploy the Blueprint and open the service's Render URL after its health check passes.
+
+The build installs both projects, builds React, and compiles the backend to
+`backend/dist/server.js`. The start command runs that file without a watcher.
+Express serves the frontend and handles page refreshes on React routes.
+`GET /api/health` returns `{"status":"ok"}` without requesting stock data.
+
+Render sets `NODE_ENV=production` and `DATA_DIRECTORY=/var/data`. Stock prices and
+portfolio symbols are stored in `/var/data/stocks.sqlite`; users are stored in
+`/var/data/users.sqlite`. The disk preserves these files across restarts and deploys.
+The first deployment starts with empty databases; local database files are not uploaded.
+
+For other environments, `DATABASE_PATH` overrides the stock database file and
+`USERS_DATABASE_PATH` overrides the user database file. Without these variables,
+both databases use the `backend/data` folder.
+
+To build and run the same setup locally, run from the project root:
+
+```powershell
+npm run build --prefix frontend
+npm run build --prefix backend
+$env:NODE_ENV = 'production'
+npm start --prefix backend
+```
+
+Open `http://localhost:3001`. Stop the server and remove the temporary environment
+setting with `Remove-Item Env:NODE_ENV` before returning to development mode.
