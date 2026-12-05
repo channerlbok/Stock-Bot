@@ -73,6 +73,7 @@ function LogInForm():ReactElement {
 
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault(); // Prevents the page from refreshing
+    console.log('Submitted Data:', formData);
         try {
           const submitUserResult = await getUser(
             formData.username,

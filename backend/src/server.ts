@@ -20,7 +20,7 @@ import {
   createUser,
   deleteUser,
 } from './userdb';
-const emptyUserImage = '/no-profile-picture-15257_128.png';
+const emptyUserImage = '../../frontend/public/no-profile-picture-15257_128.png';
 
 const app = express();
 const port = Number(process.env.PORT ?? 3001);
@@ -36,6 +36,7 @@ app.post('/api/user', (req, res) => {
   const action = req.headers['action'];
   console.log("request action is ",action, " and its type is ",typeof action);
   if (action === 'get') {
+    console.log("in get action code ",req.body);
     const username = req.body?.User;
     const password = req.body?.Pass;
     if (typeof username !== 'string' || !username.trim()) {
@@ -50,12 +51,12 @@ app.post('/api/user', (req, res) => {
     console.log('user data retrieved is:',user);
     if (user === undefined) {
       res.status(401).json({ error: 'user/pass combination not found' });
-      return;
     } else if (user.profile_pic === '') {
       user.profile_pic = emptyUserImage;
     }
     res.json(user);
   } else if (action === 'create') {
+    console.log("in create action code ",req.body);
     const username = req.body?.User;
     const password = req.body?.Pass;
     const email = req.body?.Email;
@@ -92,6 +93,7 @@ app.post('/api/user', (req, res) => {
       }
     }
   } else if (action === 'delete') {
+    console.log("in delete action code ",req.body);
     const username = req.body?.User;
     const password = req.body?.Pass;
 
